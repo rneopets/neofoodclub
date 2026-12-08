@@ -175,4 +175,15 @@ export default [
       'prettier/prettier': 'error',
     },
   },
+  {
+    // CI/tooling scripts (.mjs) run under bun/node, outside the app's
+    // tsconfig project, so they get plain JS linting with node globals only.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
 ];
