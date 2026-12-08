@@ -69,7 +69,6 @@ export function FcDataMonthlyBarChart({ months }: FcDataMonthlyBarChartProps): R
     <Card.Root boxShadow="md">
       <Card.Body p={2}>
         <Box w="full" h={{ base: '240px', md: '280px' }}>
-          {/* @ts-ignore */}
           <Bar data={data} options={options} />
         </Box>
       </Card.Body>

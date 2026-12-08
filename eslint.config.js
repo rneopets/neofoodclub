@@ -16,7 +16,8 @@ export default [
       'public',
       'coverage',
       '.github',
-      'automation',
+      '.claude',
+      '.opencode',
       'wasm/pkg',
       '.prettierrc.cjs',
       '.eslintrc.cjs',
@@ -167,7 +168,8 @@ export default [
       eqeqeq: 'error',
       'arrow-body-style': ['error', 'as-needed'],
       curly: ['error', 'all'],
-      'spaced-comment': ['error', 'always'],
+      // `markers: ['/']` keeps triple-slash directives (/// <reference ... />) legal.
+      'spaced-comment': ['error', 'always', { markers: ['/'] }],
 
       // Prettier
       'prettier/prettier': 'error',

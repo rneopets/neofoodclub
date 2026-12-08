@@ -66,7 +66,6 @@ export function FcDataBetShapesChart({ shapes }: FcDataBetShapesChartProps): Rea
     <Card.Root boxShadow="md">
       <Card.Body p={2}>
         <Box w="full" h={{ base: '240px', md: '280px' }}>
-          {/* @ts-ignore */}
           <Pie data={data} options={options} />
         </Box>
       </Card.Body>

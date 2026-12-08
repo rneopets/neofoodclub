@@ -117,7 +117,6 @@ export function MatchupTrendChart({
     <Card.Root boxShadow="md">
       <Card.Body p={2}>
         <Box w="full" h={{ base: '240px', md: '320px' }}>
-          {/* @ts-ignore */}
           <Line data={data} options={options} />
         </Box>
       </Card.Body>

@@ -291,7 +291,7 @@ const PayoutCharts: React.FC = React.memo(() => {
 
       return (
         <Box w="full" h={{ base: '160px', md: '180px' }} pt={2} overflow="hidden">
-          {/* @ts-ignore */}
+          {/* @ts-expect-error react-chartjs-2 prop types diverge from chart.js types */}
           <PayoutScatter data={chartData} options={options} />
         </Box>
       );
