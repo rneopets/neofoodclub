@@ -37,7 +37,7 @@
     "serve": "vite preview",
     "pretest": "npm run build:wasm",
     "test": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run --coverage && bun scripts/check-core-coverage.mjs",
     "test:coverage:watch": "vitest --coverage",
     "test:coverage:ui": "vitest --coverage --ui",
     "test:e2e": "playwright test",
