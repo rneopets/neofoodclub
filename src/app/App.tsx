@@ -14,7 +14,7 @@ function App(): JSX.Element {
   }, [initialize]);
 
   useEffect(() => {
-    initReactScanIfEnabled();
+    void initReactScanIfEnabled();
   }, []);
 
   return (

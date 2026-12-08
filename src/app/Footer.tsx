@@ -27,13 +27,20 @@ import {
   FaTrophy,
 } from 'react-icons/fa6';
 
-import { DevModeDrawer } from './components/dev/DevModeDrawer';
 import { useHelpGuide } from './components/help/HelpGuideProvider';
 import { GitCommit } from './components/ui/GitCommit';
 import NeopointIcon from './images/np-icon.svg';
 import { useSelectedRound, useCurrentBet, useAllBets, useAllBetAmounts } from './stores';
 import { useUserscriptModalStore } from './stores/userscriptModalStore';
 import { makeBetURL } from './util';
+
+// Dev mode is an easter-egg-gated toolset (11 modals, shiki-based JSON viewer,
+// react-scan toggle). Keep it out of the main bundle: the chunk only loads the
+// first time the drawer is opened, and stays mounted afterwards so its internal
+// modal state persists across open/close exactly like the old static import.
+const DevModeDrawer = React.lazy(() =>
+  import('./components/dev/DevModeDrawer').then(m => ({ default: m.DevModeDrawer })),
+);
 
 interface LogoProps {
   rotation: number;
@@ -95,6 +102,7 @@ const Footer: React.FC<FooterProps> = props => {
   const { openHelpGuide } = useHelpGuide();
   const openUserscriptModal = useUserscriptModalStore(state => state.open);
   const [isDevModeOpen, setIsDevModeOpen] = React.useState(false);
+  const [devDrawerMounted, setDevDrawerMounted] = React.useState(false);
   const [, setClickCount] = React.useState(0);
   const [rotation, setRotation] = React.useState(0);
   const clickTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -186,6 +194,14 @@ const Footer: React.FC<FooterProps> = props => {
       return newCount;
     });
   }, []);
+
+  // Keep the lazy drawer mounted after its first open so reopening it doesn't
+  // remount (and reset) its internal modal state.
+  React.useEffect(() => {
+    if (isDevModeOpen) {
+      setDevDrawerMounted(true);
+    }
+  }, [isDevModeOpen]);
 
   // Cleanup timeout on unmount
   React.useEffect(
@@ -324,7 +340,11 @@ const Footer: React.FC<FooterProps> = props => {
           </Center>
         </Box>
       </Box>
-      <DevModeDrawer isOpen={isDevModeOpen} onClose={() => setIsDevModeOpen(false)} />
+      {devDrawerMounted && (
+        <React.Suspense fallback={null}>
+          <DevModeDrawer isOpen={isDevModeOpen} onClose={() => setIsDevModeOpen(false)} />
+        </React.Suspense>
+      )}
     </>
   );
 };
