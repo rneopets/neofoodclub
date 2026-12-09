@@ -2,7 +2,6 @@ import { resolve } from 'path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import wasm from 'vite-plugin-wasm';
 import topLevelAwait from 'vite-plugin-top-level-await';
 
@@ -23,7 +22,6 @@ export default defineConfig({
         plugins: ['babel-plugin-react-compiler'],
       },
     }),
-    tsconfigPaths(),
     wasm(),
     topLevelAwait(),
     VitePWA({
@@ -69,12 +67,13 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, 'src'),
     },
+    // Native tsconfig `paths` resolution (replaces the deprecated
+    // vite-tsconfig-paths plugin), so `@wasm/*` and `@/*` resolve from tsconfig.json.
+    tsconfigPaths: true,
     extensions: ['.mjs', '.js', '.jsx', '.ts', '.tsx', '.json'],
   },
   define: {
-    'import.meta.env.DISABLE_REACT_SCAN': JSON.stringify(
-      process.env.DISABLE_REACT_SCAN === 'true',
-    ),
+    'import.meta.env.DISABLE_REACT_SCAN': JSON.stringify(process.env.DISABLE_REACT_SCAN === 'true'),
   },
   // Configure the public directory to serve static assets
   publicDir: 'public',

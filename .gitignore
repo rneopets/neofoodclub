@@ -26,6 +26,10 @@ yarn-error.log*
 .eslintcache
 public/rounds/
 
+# Agent tooling (worktrees, session state)
+.claude/
+.opencode/
+
 __pycache__/
 .env
 

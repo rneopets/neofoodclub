@@ -2,14 +2,12 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import wasm from 'vite-plugin-wasm';
 import topLevelAwait from 'vite-plugin-top-level-await';
 
 export default defineConfig({
   plugins: [
     react(),
-    tsconfigPaths(),
     wasm(),
     topLevelAwait(),
     // vite-plugin-wasm detects Vitest by looking for a plugin literally named "vitest" to
@@ -25,6 +23,9 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, 'src'),
     },
+    // Native tsconfig `paths` resolution (replaces the deprecated
+    // vite-tsconfig-paths plugin), so `@wasm/*` and `@/*` resolve from tsconfig.json.
+    tsconfigPaths: true,
   },
   define: {
     'import.meta.env.DISABLE_REACT_SCAN': JSON.stringify(true),
@@ -40,13 +41,6 @@ export default defineConfig({
     },
     // Enable parallel execution with multiple threads
     pool: 'threads',
-    // Allow multiple workers for better parallel performance
-    poolOptions: {
-      threads: {
-        maxThreads: 6,
-        minThreads: 2,
-      },
-    },
     // Only include unit tests in src directory, exclude e2e tests
     include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     exclude: [
@@ -75,7 +69,6 @@ export default defineConfig({
         '**/*.spec.ts',
         '**/*.test.ts',
         '**/*.test.tsx',
-        'automation/**',
       ],
       include: ['src/**/*.{ts,tsx}'],
       lines: 80,

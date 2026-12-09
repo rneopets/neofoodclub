@@ -85,13 +85,3 @@ jobs:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         lcov-file: ./coverage/lcov.info
         delete-old-comments: true
-
-    - name: Upload Test Artifacts
-      if: failure()
-      uses: actions/upload-artifact@v7
-      with:
-        name: test-results
-        path: |
-          playwright-report/
-          test-results/
-        retention-days: 7

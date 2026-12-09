@@ -157,7 +157,6 @@ export function FcDataRoiChart({
     <Card.Root boxShadow="md">
       <Card.Body p={2}>
         <Box w="full" h={{ base: '260px', md: '360px' }}>
-          {/* @ts-ignore */}
           <Line data={data} options={options} />
         </Box>
       </Card.Body>
