@@ -17,7 +17,21 @@ async function waitForBettingReady(page: Page): Promise<void> {
 // JSON" triggers) normally requires 5 clicks on the footer logo, unless it has
 // been opened before - which we simulate by pre-seeding localStorage so tests
 // only need a single click.
+//
+// The drawer ships in a lazily-loaded chunk, so a first open pulls its whole
+// module graph (~50 modules: the 11 modals, shiki, chart.js deps) through the
+// vite dev server's on-demand transform pipeline. Under CI load that
+// waterfall can outlast any reasonable assertion timeout, so warm the module
+// graph first: ESM modules are cached per document, so the import inside the
+// click handler resolves instantly afterwards, and the assertion below still
+// verifies the real user flow (click -> drawer opens).
 async function openDevModeDrawer(page: Page): Promise<void> {
+  // Variable specifier on purpose: a literal '/src/...' import would fail
+  // typechecking (and the evaluate callback runs as native browser code,
+  // where vite serves this exact URL - the same one the app's own dynamic
+  // import requests).
+  const drawerModuleUrl = '/src/app/components/dev/DevModeDrawer.tsx';
+  await page.evaluate(url => import(url), drawerModuleUrl);
   await page.getByTestId('footer-logo').click();
   await expect(page.getByRole('heading', { name: 'Dev Mode' })).toBeVisible({ timeout: 10000 });
 }
