@@ -1,4 +1,8 @@
-import { scan, setOptions } from 'react-scan';
+// react-scan is a dev-time profiling tool. Import it dynamically so it never
+// lands in the main bundle - the chunk loads only when a user has actually
+// enabled the scan (localStorage flag), via setReactScanEnabled or
+// initReactScanIfEnabled.
+const loadReactScan = (): Promise<typeof import('react-scan')> => import('react-scan');
 
 const REACT_SCAN_ENABLED_KEY = 'nfcReactScanEnabled';
 
@@ -64,11 +68,11 @@ export function setReactScanEnabled(enabled: boolean): void {
   const options = buildReactScanOptions(enabled);
 
   if (enabled) {
-    scan(options);
+    void loadReactScan().then(({ scan }) => scan(options));
     return;
   }
 
-  setOptions({ enabled: false, showToolbar: false });
+  void loadReactScan().then(({ setOptions }) => setOptions({ enabled: false, showToolbar: false }));
 
   try {
     const legacyKey = 'react-scan-options';
@@ -84,10 +88,11 @@ export function setReactScanEnabled(enabled: boolean): void {
   }
 }
 
-export function initReactScanIfEnabled(): void {
+export async function initReactScanIfEnabled(): Promise<void> {
   if (isReactScanDisabled() || !getReactScanEnabled()) {
     return;
   }
 
+  const { scan } = await loadReactScan();
   scan(buildReactScanOptions(true));
 }
