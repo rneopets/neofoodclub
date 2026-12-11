@@ -107,6 +107,6 @@
     "@swc/core"
   ],
   "overrides": {
-    "zod-validation-error": "5.0.0"
+    "zod-validation-error": "5.0.1"
   }
 }
