@@ -61,6 +61,10 @@ lint-fix:
 format:
 	bun run format
 
+# Check source formatting without writing (same glob CI uses)
+format-check:
+	bunx prettier --check "src/**/*.{js,jsx,ts,tsx,json,css}" index.html
+
 # Run unit tests in watch mode
 test:
 	bun run test
@@ -105,6 +109,7 @@ e2e-install:
 check:
 	just typecheck
 	just lint
+	just format-check
 	just test-run
 
 # Chakra UI codegen CLI
