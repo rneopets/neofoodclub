@@ -30,6 +30,9 @@ public/rounds/
 .claude/
 .opencode/
 
+# wrangler/miniflare local state (created by `wrangler pages dev`)
+.wrangler/
+
 __pycache__/
 .env
 
