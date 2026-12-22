@@ -6,10 +6,14 @@
   "git-submodules": {
     "enabled": true
   },
-  "automerge": true,
-  "automergeType": "pr",
-  "platformAutomerge": true,
   "packageRules": [
+    {
+      "description": "Auto-merge only patch and digest updates. Majors and minors get a human: the pins below exist because automated updates have already broken this repo twice (TypeScript 6.1 vs typescript-eslint, Ubuntu 26.04 vs Playwright), and submodule bumps change the wasm math engine.",
+      "matchUpdateTypes": ["patch", "digest"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
     {
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<6.1.0",
