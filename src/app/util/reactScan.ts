@@ -1,9 +1,3 @@
-// react-scan is a dev-time profiling tool. Import it dynamically so it never
-// lands in the main bundle - the chunk loads only when a user has actually
-// enabled the scan (localStorage flag), via setReactScanEnabled or
-// initReactScanIfEnabled.
-const loadReactScan = (): Promise<typeof import('react-scan')> => import('react-scan');
-
 const REACT_SCAN_ENABLED_KEY = 'nfcReactScanEnabled';
 
 export interface ReactScanRuntimeOptions {
@@ -13,6 +7,18 @@ export interface ReactScanRuntimeOptions {
   trackUnnecessaryRenders?: boolean;
   animationSpeed?: 'slow' | 'fast' | 'off';
   dangerouslyForceRunInProduction?: boolean;
+}
+
+// react-scan (~400KB with its bippy runtime) must never join the initial page
+// load: it is only used when someone explicitly turns it on from the dev
+// drawer, so it is loaded on demand with a dynamic import and cached here.
+let reactScanModule: typeof import('react-scan') | null = null;
+
+async function loadReactScan(): Promise<typeof import('react-scan')> {
+  if (!reactScanModule) {
+    reactScanModule = await import('react-scan');
+  }
+  return reactScanModule;
 }
 
 function isReactScanDisabled(): boolean {
@@ -56,7 +62,7 @@ export function getReactScanEnabled(): boolean {
   return false;
 }
 
-export function setReactScanEnabled(enabled: boolean): void {
+export async function setReactScanEnabled(enabled: boolean): Promise<void> {
   if (isReactScanDisabled()) {
     return;
   }
@@ -68,11 +74,16 @@ export function setReactScanEnabled(enabled: boolean): void {
   const options = buildReactScanOptions(enabled);
 
   if (enabled) {
-    void loadReactScan().then(({ scan }) => scan(options));
+    const { scan } = await loadReactScan();
+    scan(options);
     return;
   }
 
-  void loadReactScan().then(({ setOptions }) => setOptions({ enabled: false, showToolbar: false }));
+  // Disabling only needs the module when it was actually loaded; if it was
+  // never loaded there is nothing to turn off.
+  if (reactScanModule) {
+    reactScanModule.setOptions({ enabled: false, showToolbar: false });
+  }
 
   try {
     const legacyKey = 'react-scan-options';
@@ -88,11 +99,12 @@ export function setReactScanEnabled(enabled: boolean): void {
   }
 }
 
-export async function initReactScanIfEnabled(): Promise<void> {
+export function initReactScanIfEnabled(): void {
   if (isReactScanDisabled() || !getReactScanEnabled()) {
     return;
   }
 
-  const { scan } = await loadReactScan();
-  scan(buildReactScanOptions(true));
+  void loadReactScan().then(({ scan }) => {
+    scan(buildReactScanOptions(true));
+  });
 }

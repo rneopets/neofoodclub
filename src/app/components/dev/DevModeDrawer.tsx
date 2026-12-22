@@ -50,7 +50,8 @@ export const DevModeDrawer: React.FC<DevModeDrawerProps> = ({ isOpen, onClose })
   const handleReactScanToggle = React.useCallback((): void => {
     const nextEnabled = !isReactScanEnabled;
     setIsReactScanEnabled(nextEnabled);
-    setReactScanEnabled(nextEnabled);
+    // react-scan loads on demand; fire and forget the dynamic import.
+    void setReactScanEnabled(nextEnabled);
   }, [isReactScanEnabled]);
 
   return (
