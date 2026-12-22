@@ -150,9 +150,9 @@ interface RoundStore {
 
 // Do NOT parse the URL here - parseBetUrl decodes the `b=`/`a=` hash via the
 // wasm engine (see util.ts), which isn't initialized yet at module-eval time
-// (src/index.jsx awaits initWasmMath() after this module has already been
+// (src/index.tsx awaits initWasmMath() after this module has already been
 // imported and evaluated). Start with safe defaults; hydrateRoundStoreFromUrl(),
-// called from index.jsx once wasm is ready, applies the real parsed values.
+// called from index.tsx once wasm is ready, applies the real parsed values.
 
 export const useRoundStore = create<RoundStore>()(
   subscribeWithSelector((set, get) => ({
@@ -771,7 +771,7 @@ export const useRoundStore = create<RoundStore>()(
 /**
  * Parses the current URL hash and applies the round/view-mode/max-bet it
  * encodes. Must only be called after initWasmMath() has resolved (see
- * src/index.jsx) - calling it earlier will silently see no bets (round still
+ * src/index.tsx) - calling it earlier will silently see no bets (round still
  * parses fine, since it doesn't touch the wasm engine), since parseBetUrl's
  * bet/amount decoding depends on the wasm engine being initialized.
  */

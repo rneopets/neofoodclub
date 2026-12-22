@@ -10,7 +10,7 @@ import { initWasmMath } from '../app/wasmMath';
 // `Assertion` augmentation lives in ./jest-dom-vitest.d.ts.
 expect.extend(jestDomMatchers);
 
-// Load the wasm math core before any test runs (mirrors src/index.jsx).
+// Load the wasm math core before any test runs (mirrors src/index.tsx).
 await initWasmMath();
 
 // react-scan is a dev tool whose import chain doesn't load under Node, and no test needs it.

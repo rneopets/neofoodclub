@@ -9,7 +9,7 @@ let initPromise: Promise<void> | null = null;
 
 /**
  * Loads the neofoodclub-wasm module. Must be awaited once before app mount
- * (see src/index.jsx) so that every synchronous call below - including ones
+ * (see src/index.tsx) so that every synchronous call below - including ones
  * made from inside React render bodies via useMemo - is safe.
  */
 export function initWasmMath(): Promise<void> {

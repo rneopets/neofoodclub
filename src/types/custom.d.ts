@@ -37,6 +37,14 @@ declare module 'virtual:pwa-register' {
   export function registerSW(options?: RegisterSWOptions): (reloadPage?: boolean) => Promise<void>;
 }
 
+// Set once at app boot in src/index.tsx; no reader in the app today,
+// kept for parity with the previous index.tsx.
+interface Window {
+  ENV: {
+    VITE_GIT_COMMIT_SHA: string;
+  };
+}
+
 // Workbox types
 declare const self: ServiceWorkerGlobalScope;
 declare const __WB_MANIFEST: string[];
