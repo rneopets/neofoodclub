@@ -1,7 +1,7 @@
 import { useMemo, useCallback } from 'react';
 
 import { Bet, BetAmount } from '../../types/bets';
-import { BET_AMOUNT_DEFAULT, BET_AMOUNT_MIN } from '../constants';
+import { BET_AMOUNT_DEFAULT, BET_AMOUNT_MIN, BET_WIN_MAX } from '../constants';
 import { computePiratesBinary } from '../maths';
 import {
   useAllBets,
@@ -233,7 +233,7 @@ export function useBetManagement(): {
                 return acc;
               }, 1) ?? 1;
 
-            const betCap = Math.ceil(1000000 / betOdds);
+            const betCap = Math.ceil(BET_WIN_MAX / betOdds);
 
             betAmounts.set(betIndex, Math.min(value, betCap));
           } else {

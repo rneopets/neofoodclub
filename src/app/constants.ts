@@ -1807,6 +1807,12 @@ export const BET_AMOUNT_MIN = 1;
 /** Maximum bet cap (NP) */
 export const BET_AMOUNT_MAX = 500_000;
 /**
+ * Largest payout Neopets allows on a single bet (NP): any bet paying more than this is capped.
+ * Mirrors `DEFAULT_MAX_WIN` in public/scripts/neofoodclub.user.js - the userscript test asserts
+ * the two stay in sync.
+ */
+export const BET_WIN_MAX = 1_000_000;
+/**
  * Largest bet amount an amounts hash (the `a=` URL fragment) can represent. Amounts above
  * this are valid bets, they just can't go in a URL. Mirrors `BET_AMOUNT_HASH_MAX` in
  * neofoodclub.rs.
