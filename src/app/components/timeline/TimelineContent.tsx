@@ -50,7 +50,7 @@ import {
   getOrdinalSuffix,
   filterChangesByArenaPirate,
   hasHistoricalOddsData,
-} from '../../utils/betUtils';
+} from '../../util/betUtils';
 import DateFormatter from '../format/DateFormatter';
 
 import { OddsTimelineBars, buildOddsTimelineSegments } from './OddsTimeline';

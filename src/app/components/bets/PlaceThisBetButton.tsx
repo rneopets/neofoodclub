@@ -7,11 +7,11 @@ import { useIsRoundOver } from '../../hooks/useIsRoundOver';
 import { computePiratesBinary } from '../../maths';
 import { useAllBets, useBetBinaries, useCurrentBet, useSelectedRound } from '../../stores';
 import { makeBetURL } from '../../util';
-import { generateBetLinkUrl } from '../../utils/betUtils';
+import { generateBetLinkUrl } from '../../util/betUtils';
 import {
   computeDuplicateBetGroupColors,
   DUPLICATE_BET_COLOR_PALETTE,
-} from '../../utils/duplicateBetColors';
+} from '../../util/duplicateBetColors';
 
 // this element is the "Open bet page" button inside the PayoutTable
 

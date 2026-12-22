@@ -10,7 +10,7 @@ import {
   useUsedProbabilities,
 } from '../stores';
 import { makeBetValues } from '../util';
-import { type SetPreviewSummary, summarizeSet } from '../utils/setPreview';
+import { type SetPreviewSummary, summarizeSet } from '../util/setPreview';
 import { wasmMakeGambitBets, wasmMakeTenbetBets } from '../wasmEngine';
 
 import { applyBetGenerationMaxBetMode } from './useBetManagement';

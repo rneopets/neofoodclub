@@ -9,7 +9,7 @@ import {
 } from 'react-icons/fa6';
 
 import { displayAsPercent } from '../../util';
-import type { SetPreviewSummary } from '../../utils/setPreview';
+import type { SetPreviewSummary } from '../../util/setPreview';
 
 const pct = (v: number): string => displayAsPercent(v, 3);
 

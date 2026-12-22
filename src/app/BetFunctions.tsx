@@ -98,8 +98,8 @@ import {
   anyBetAmountsExist,
   escapeHtmlText,
 } from './util';
-import { DUPLICATE_BET_COLOR_PALETTE } from './utils/duplicateBetColors';
-import { computeBetSetIdentity, computeDuplicateSetGroupColors } from './utils/duplicateSetColors';
+import { DUPLICATE_BET_COLOR_PALETTE } from './util/duplicateBetColors';
+import { computeBetSetIdentity, computeDuplicateSetGroupColors } from './util/duplicateSetColors';
 import { canHashBetAmounts } from './wasmMath';
 
 import { Tooltip } from '@/components/ui/tooltip';
