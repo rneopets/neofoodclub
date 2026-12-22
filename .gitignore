@@ -13,10 +13,6 @@
 
 # misc
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
 
 npm-debug.log*
 yarn-debug.log*
@@ -33,11 +29,10 @@ public/rounds/
 # wrangler/miniflare local state (created by `wrangler pages dev`)
 .wrangler/
 
-__pycache__/
-.env
-
 # Playwright
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# Env files (.env*, which covers .env.local and friends)
 .env*
