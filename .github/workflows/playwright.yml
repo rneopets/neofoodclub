@@ -5,6 +5,12 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  # Nightly run against the live CDN data: round data changes every day, and
+  # data-shape regressions otherwise only surface when a PR happens to touch
+  # the app. Off-peak, deliberately not on the hour.
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
 
 jobs:
   test-shard:

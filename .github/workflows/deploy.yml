@@ -25,6 +25,16 @@ jobs:
       uses: actions/github-script@v9
       with:
         script: |
+          // Only push-triggered runs deploy. Scheduled (nightly) and manual
+          // runs test the same head_sha that CI already built and deployed;
+          // redeploying on their completion would just churn the dashboard.
+          const triggeringEvent = context.payload.workflow_run.event;
+          if (triggeringEvent !== 'push') {
+            core.notice(`Skipping deploy: "${context.payload.workflow_run.name}" completed from a ${triggeringEvent} event, not a push.`);
+            core.setOutput('ready', 'false');
+            return;
+          }
+
           const run = context.payload.workflow_run;
           const runs = await github.rest.actions.listWorkflowRunsForRepo({
             owner: context.repo.owner,
