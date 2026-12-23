@@ -19,6 +19,10 @@ export default [
       '.claude',
       '.opencode',
       'wasm/pkg',
+      // generated output that shouldn't be linted
+      '.vite',
+      'playwright-report',
+      'test-results',
       '.prettierrc.cjs',
       '.eslintrc.cjs',
       'vite.config.js',
