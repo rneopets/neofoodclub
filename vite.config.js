@@ -27,14 +27,30 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: 'auto',
+      // Single source of truth for the PWA manifest: vite-plugin-pwa injects
+      // the <link rel="manifest"> for the generated manifest.webmanifest into
+      // index.html at build time. (There used to also be a hand-written
+      // public/manifest.json linked from index.html, so the page shipped two
+      // conflicting manifests.)
       manifest: {
         name: 'NeoFoodClub',
-        short_name: 'NeoFoodClub',
+        short_name: 'NFC',
+        description: 'Create and share Food Club bets on Neopets.',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',
         icons: [
+          {
+            src: '/icon-16x16.png',
+            sizes: '16x16',
+            type: 'image/png',
+          },
+          {
+            src: '/icon-32x32.png',
+            sizes: '32x32',
+            type: 'image/png',
+          },
           {
             src: '/icon-192x192.png',
             sizes: '192x192',
