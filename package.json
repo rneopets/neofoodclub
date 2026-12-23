@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "bun@1.5.0",
-  "homepage": "/",
   "dependencies": {
     "@chakra-ui/react": "3.38.0",
     "@emotion/react": "^11.14.0",
@@ -34,6 +33,7 @@
     "serve": "vite preview",
     "pretest": "npm run build:wasm",
     "test": "vitest",
+    "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:coverage:watch": "vitest --coverage",
     "test:coverage:ui": "vitest --coverage --ui",

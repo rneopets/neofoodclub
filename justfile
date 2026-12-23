@@ -71,7 +71,7 @@ test:
 
 # Run unit tests once (non-watch)
 test-run:
-	bunx vitest run
+	bun run test:run
 
 # Unit test coverage (CI-friendly)
 test-coverage:
