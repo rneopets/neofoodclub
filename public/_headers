@@ -1,4 +1,17 @@
+# Content-Security-Policy notes:
+# - script-src 'wasm-unsafe-eval' is required for the WebAssembly math core;
+#   there are no inline scripts in the build (verified against build/index.html).
+# - style-src 'unsafe-inline' is required because Chakra/emotion inject
+#   <style> tags and style attributes at runtime; nonces cannot cover
+#   dynamically inserted styles.
+# - img-src allows images.neopets.com for the pirate/arena GIFs.
+# - connect-src allows cdn.neofood.club for round data.
+# - frame-ancestors 'none' is the modern replacement for X-Frame-Options;
+#   both are sent for older browsers.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.neopets.com; font-src 'self' data:; connect-src 'self' https://cdn.neofood.club; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
