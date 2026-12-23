@@ -701,6 +701,8 @@
       parseBetInput,
       betAmount,
       shorthandNames: SHORTHAND_PIRATE_NAMES,
+      BET_AMOUNT_MAX,
+      DEFAULT_MAX_WIN,
       state,
       start,
       render,

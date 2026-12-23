@@ -12,7 +12,7 @@ import {
 } from '../types';
 import { Bet, BetAmount, BetValues, OddsData, ProbabilitiesData } from '../types/bets';
 
-import { BET_AMOUNT_DEFAULT, BET_AMOUNT_MAX, BET_AMOUNT_MIN } from './constants';
+import { BET_AMOUNT_DEFAULT, BET_AMOUNT_MAX, BET_AMOUNT_MIN, BET_WIN_MAX } from './constants';
 import {
   calculateArenaRatios,
   calculatePayoutTables,
@@ -500,14 +500,14 @@ export function makeBetValues(
     }
 
     const amount = betAmounts.get(betIndex) ?? BET_AMOUNT_DEFAULT;
-    const payoff = Math.min(1_000_000, amount * oddsProduct);
+    const payoff = Math.min(BET_WIN_MAX, amount * oddsProduct);
 
     betOdds.set(betIndex, oddsProduct);
     betProbabilities.set(betIndex, probProduct);
     betPayoffs.set(betIndex, payoff);
     betExpectedRatios.set(betIndex, oddsProduct * probProduct);
     betNetExpected.set(betIndex, payoff * probProduct - amount);
-    betMaxBets.set(betIndex, Math.floor(1_000_000 / (oddsProduct || 1)));
+    betMaxBets.set(betIndex, Math.floor(BET_WIN_MAX / (oddsProduct || 1)));
   }
 
   return {
@@ -597,7 +597,7 @@ export function calculateRoundData(
           if ((winningBetBinary & betBinary) === betBinary) {
             // bet won
             totalWinningOdds += betOdds.get(betKey) as number;
-            totalWinningPayoff += Math.min((betOdds.get(betKey) as number) * amount, 1_000_000);
+            totalWinningPayoff += Math.min((betOdds.get(betKey) as number) * amount, BET_WIN_MAX);
           }
         }
       }

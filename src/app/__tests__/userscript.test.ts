@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SHORTHAND_PIRATE_NAMES } from '../constants';
+import { BET_AMOUNT_MAX, BET_WIN_MAX, SHORTHAND_PIRATE_NAMES } from '../constants';
 
 type Bet = Array<number>;
 
@@ -12,6 +12,8 @@ interface Hooks {
   parseHash: (hash: string) => { round: number; bets: Bet[]; hash: string } | null;
   parseBetInput: (text: string) => { round: number; bets: Bet[]; hash: string } | null;
   shorthandNames: Record<number, string>;
+  BET_AMOUNT_MAX: number;
+  DEFAULT_MAX_WIN: number;
   betAmount: (totalOdds: number, maxBet: number, maxWin: number, capped: boolean) => number;
   start: () => void;
   stop: () => void;
@@ -154,6 +156,15 @@ describe('neofoodclub userscript: decoding', () => {
     expect(
       new Map(Object.entries(hooks.shorthandNames).map(([id, name]) => [Number(id), name])),
     ).toEqual(SHORTHAND_PIRATE_NAMES);
+  });
+
+  it('keeps its bet limits in sync with the app', () => {
+    // The userscript is a hand-maintained mirror of the app's bet math; these
+    // are the two limits it duplicates. If either side changes without the
+    // other, bets placed through the userscript would be silently capped
+    // differently than the app promises.
+    expect(hooks.BET_AMOUNT_MAX).toBe(BET_AMOUNT_MAX);
+    expect(hooks.DEFAULT_MAX_WIN).toBe(BET_WIN_MAX);
   });
 
   it('throws on characters outside a-y', () => {
