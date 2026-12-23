@@ -8,7 +8,7 @@ import { BET_AMOUNT_DEFAULT } from '../constants';
 import { useBetStore } from '../stores/betStore';
 import { useRoundStore } from '../stores/roundStore';
 import { makeEmptyBets, makeEmptyBetAmounts } from '../util';
-import { DUPLICATE_BET_COLOR_PALETTE } from '../utils/duplicateBetColors';
+import { DUPLICATE_BET_COLOR_PALETTE } from '../util/duplicateBetColors';
 
 // The round store reads cookies at module init (getMaxBet), so keep that from
 // touching the real document.cookie in jsdom. Everything else - bet/round stores,

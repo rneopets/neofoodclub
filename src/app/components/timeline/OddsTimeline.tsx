@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 
 import { RoundData } from '../../../types';
 import { useRoundStore } from '../../stores';
-import { getOrdinalSuffix, filterChangesByArenaPirate } from '../../utils/betUtils';
+import { getOrdinalSuffix, filterChangesByArenaPirate } from '../../util/betUtils';
 
 import { Tooltip } from '@/components/ui/tooltip';
 

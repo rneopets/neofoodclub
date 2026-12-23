@@ -19,7 +19,7 @@ import {
   useBigBrain,
 } from '../../stores';
 import { displayAsPercent } from '../../util';
-import { computeDuplicateBetGroupColors } from '../../utils/duplicateBetColors';
+import { computeDuplicateBetGroupColors } from '../../util/duplicateBetColors';
 import ClearBetsButton from '../bets/ClearBetsButton';
 import PirateSelect from '../bets/PirateSelect';
 import AnimatedNumber from '../ui/AnimatedNumber';
