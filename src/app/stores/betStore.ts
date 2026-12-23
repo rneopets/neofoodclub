@@ -47,10 +47,10 @@ interface BetStore {
 
 // Safe, synchronous defaults - do NOT parse the URL here. parseBetUrl decodes
 // the `b=`/`a=` hash fragments via the wasm engine (see util.ts), which isn't
-// initialized yet at module-eval time (src/index.jsx awaits initWasmMath()
+// initialized yet at module-eval time (src/index.tsx awaits initWasmMath()
 // after this module has already been imported and evaluated). Parsing here
 // would silently decode to empty bets every time. The real parse happens in
-// hydrateBetStoreFromUrl(), called from index.jsx once wasm is ready.
+// hydrateBetStoreFromUrl(), called from index.tsx once wasm is ready.
 const initialState: { round: number; bets: Bet; betAmounts: BetAmount } = {
   round: 0,
   bets: makeEmptyBets(10),
@@ -59,7 +59,7 @@ const initialState: { round: number; bets: Bet; betAmounts: BetAmount } = {
 
 /**
  * Parses the current URL hash and applies it to the store. Must only be
- * called after initWasmMath() has resolved (see src/index.jsx) - calling it
+ * called after initWasmMath() has resolved (see src/index.tsx) - calling it
  * earlier will silently decode to empty bets, since parseBetUrl depends on
  * the wasm engine being initialized.
  */

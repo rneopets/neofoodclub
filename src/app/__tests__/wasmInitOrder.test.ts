@@ -22,7 +22,7 @@ function setHash(hash: string): void {
 
 /**
  * Regression test for the bet-link-loses-all-picks bug: the wasm module is
- * loaded asynchronously (initWasmMath(), awaited in src/index.jsx right
+ * loaded asynchronously (initWasmMath(), awaited in src/index.tsx right
  * before the app mounts), but betStore/roundStore used to parse the URL
  * hash at module-eval time - which, in the real app, always runs *before*
  * that await resolves (static imports execute before any code in the
@@ -110,7 +110,7 @@ describe('bet URL parsing vs. wasm init ordering', () => {
     const { useBetStore, hydrateBetStoreFromUrl } = await import('../stores/betStore');
     const { useRoundStore, hydrateRoundStoreFromUrl } = await import('../stores/roundStore');
 
-    // Simulate initWasmMath() resolving, then index.jsx's post-await hydrate calls.
+    // Simulate initWasmMath() resolving, then index.tsx's post-await hydrate calls.
     wasmReady = true;
     hydrateBetStoreFromUrl();
     hydrateRoundStoreFromUrl();

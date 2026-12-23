@@ -24,7 +24,7 @@ describe('betStore URL-sync subscriber vs. cold-boot hydration order', () => {
   /**
    * Regression test for a bug where opening a shared bet-set link for an old
    * round (with bets) reverted to the current round instead. Root cause:
-   * src/index.jsx calls hydrateBetStoreFromUrl() before hydrateRoundStoreFromUrl().
+   * src/index.tsx calls hydrateBetStoreFromUrl() before hydrateRoundStoreFromUrl().
    * hydrateBetStoreFromUrl() populates real bets, which fires betStore.ts's
    * URL-sync subscriber (it only fires when bets actually change - hence this
    * never reproduced with a bets-less URL). At that point roundStore hasn't
@@ -37,7 +37,7 @@ describe('betStore URL-sync subscriber vs. cold-boot hydration order', () => {
    */
   it('does not clobber the URL round when bets hydrate before the round store', async () => {
     // vi.resetModules() gives wasmMath.ts a fresh, not-yet-initialized module
-    // instance, so it must be re-awaited here - matching src/index.jsx's real
+    // instance, so it must be re-awaited here - matching src/index.tsx's real
     // "await initWasmMath()" before the hydrate calls.
     const { initWasmMath } = await import('../wasmMath');
     await initWasmMath();
@@ -45,7 +45,7 @@ describe('betStore URL-sync subscriber vs. cold-boot hydration order', () => {
     const { hydrateBetStoreFromUrl } = await import('../stores/betStore');
     const { hydrateRoundStoreFromUrl, useRoundStore } = await import('../stores/roundStore');
 
-    // Exact boot order from src/index.jsx.
+    // Exact boot order from src/index.tsx.
     hydrateBetStoreFromUrl();
     hydrateRoundStoreFromUrl();
 
