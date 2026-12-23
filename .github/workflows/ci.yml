@@ -53,6 +53,9 @@ jobs:
     - name: Lint
       run: bun run lint
 
+    - name: Format Check
+      run: bunx prettier --check "src/**/*.{js,jsx,ts,tsx,json,css}" index.html
+
     - name: Type Check
       run: bun run typecheck
 
